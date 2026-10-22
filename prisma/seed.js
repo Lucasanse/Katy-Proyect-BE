@@ -95,7 +95,15 @@ const TIPOS_EVIDENCIA = [
   { tipo: 'fotos_danos', color: 'dc2626', label: 'Danos+Vehiculo' },
   { tipo: 'cedula_frente', color: '7c3aed', label: 'Cedula+Verde' },
 ];
-const ESTADOS = ['pendiente', 'en_revision', 'falta_documentacion', 'presentado_compania', 'cerrado'];
+const ESTADOS = [
+  'pendiente',
+  'en_revision',
+  'derivado_inspeccion',
+  'falta_documentacion',
+  'presentado_compania',
+  'en_negociacion',
+  'cerrado',
+];
 
 // Las 4 combinaciones posibles de intervención cuando hubo heridos, para cubrir todos los casos de prueba
 const COMBINACIONES_INTERVENCION = [

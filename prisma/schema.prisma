@@ -23,8 +23,10 @@ model Administrador {
 enum EstadoSiniestro {
   pendiente
   en_revision
+  derivado_inspeccion
   falta_documentacion
   presentado_compania
+  en_negociacion
   cerrado
 }
 

@@ -1,6 +1,14 @@
 const { z } = require('zod');
 
-const ESTADOS = ['pendiente', 'en_revision', 'falta_documentacion', 'presentado_compania', 'cerrado'];
+const ESTADOS = [
+  'pendiente',
+  'en_revision',
+  'derivado_inspeccion',
+  'falta_documentacion',
+  'presentado_compania',
+  'en_negociacion',
+  'cerrado',
+];
 
 const titularSchema = z.object({
   tipoDoc: z.string(),
