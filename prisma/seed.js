@@ -244,6 +244,12 @@ function buildSiniestros(aseguradoras) {
 }
 
 async function main() {
+  // Se valida antes de borrar nada
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword) {
+    throw new Error('Falta la variable de entorno ADMIN_PASSWORD (contraseña del administrador a crear).');
+  }
+
   console.log('Iniciando la carga de datos (Seed)...');
 
   // Limpieza de tablas (el orden es importante para no romper relaciones)
@@ -260,7 +266,7 @@ async function main() {
   // 1. Crear el único usuario Administrador (no hay dueños por admin: ve todos los siniestros).
   // Para cambiar el mail/contraseña en un ambiente ya cargado, usar "npm run admin:reset"
   // en lugar de este seed (ese script no borra siniestros ni aseguradoras).
-  const passwordHashAdmin = await bcrypt.hash('AdminSiniestros2026', 10);
+  const passwordHashAdmin = await bcrypt.hash(adminPassword, 10);
   const admins = await prisma.administrador.createManyAndReturn({
     data: [
       { email: 'direccion@misionsiniestros.com.ar', password: passwordHashAdmin },
