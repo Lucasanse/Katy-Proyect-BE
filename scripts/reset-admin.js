@@ -3,20 +3,23 @@
 // ni ningún otro dato: sólo la tabla Administrador. Es seguro correrlo en producción.
 //
 // Uso:
-//   node scripts/reset-admin.js
 //   node scripts/reset-admin.js otro-mail@ejemplo.com "OtraPassword123!"
 //
-// Si no se pasan argumentos, usa los valores por defecto de abajo.
+// Sin argumentos, usa el mail por defecto de abajo y la contraseña de la variable
+// de entorno ADMIN_PASSWORD.
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const prisma = require('../src/prisma/client');
 
 const DEFAULT_EMAIL = 'direccion@misionsiniestros.com.ar';
-const DEFAULT_PASSWORD = 'AdminSiniestros2026';
 
 async function main() {
   const email = process.argv[2] || DEFAULT_EMAIL;
-  const password = process.argv[3] || DEFAULT_PASSWORD;
+  const password = process.argv[3] || process.env.ADMIN_PASSWORD;
+
+  if (!password) {
+    throw new Error('Falta la contraseña: pasala como segundo argumento o en la variable de entorno ADMIN_PASSWORD.');
+  }
 
   const passwordHash = await bcrypt.hash(password, 10);
 

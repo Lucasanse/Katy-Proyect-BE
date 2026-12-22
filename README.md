@@ -28,8 +28,8 @@ La primera vez tarda unos minutos porque descarga todo.
 | pgAdmin (ver la base) | http://localhost:5050 |
 | Mails enviados (códigos de verificación, avisos) | http://localhost:8025 |
 
-- La primera vez se crean las tablas y se cargan datos de prueba. El usuario administrador es
-  el que crea `prisma/seed.js`.
+- La primera vez se crean las tablas y se cargan datos de prueba. Para entrar al panel:
+  `direccion@misionsiniestros.com.ar` / `admin-local` (sólo sirve en la base local).
 - pgAdmin no pide login: la base está en **Servers > Katy (local) > Databases > katy**.
 - Los mails no le llegan a nadie: quedan todos en la bandeja de http://localhost:8025.
 - Los cambios en el código de los dos repositorios se aplican solos, sin reiniciar.

@@ -10,14 +10,14 @@
 // de contra qué base (DATABASE_URL) lo estás corriendo, e idealmente con un backup hecho
 // antes (pg_dump, o un snapshot/branch si usás Neon).
 //
-// Uso:
+// Uso (la contraseña del administrador se toma de la variable de entorno ADMIN_PASSWORD):
 //   node scripts/preparar-produccion.js
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const prisma = require('../src/prisma/client');
 
 const ADMIN_EMAIL = 'direccion@misionsiniestros.com.ar';
-const ADMIN_PASSWORD = 'AdminSiniestros2026';
+const { ADMIN_PASSWORD } = process.env;
 
 // Orden seguro para no romper foreign keys: primero lo que depende de Siniestro,
 // después Siniestro, y Aseguradora al final (Titular la referencia con onDelete: Restrict).
@@ -33,6 +33,11 @@ const TABLAS_A_LIMPIAR = [
 ];
 
 async function main() {
+  // Se valida antes de borrar nada
+  if (!ADMIN_PASSWORD) {
+    throw new Error('Falta la variable de entorno ADMIN_PASSWORD (contraseña del administrador).');
+  }
+
   console.log('Borrando siniestros, aseguradoras y datos relacionados...');
   for (const { modelo } of TABLAS_A_LIMPIAR) {
     const { count } = await prisma[modelo].deleteMany();

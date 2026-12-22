@@ -29,6 +29,8 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://katy:katy@db:5432/katy
+      # Contraseña del administrador que crea el seed en la base local
+      ADMIN_PASSWORD: admin-local
       JWT_SECRET: secreto-solo-para-desarrollo-local
       PORT: "3000"
       NODE_ENV: development
